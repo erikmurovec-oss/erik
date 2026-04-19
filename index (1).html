@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mat Technologies Group – Montaža Industrijskih Strojev</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --steel: #1a2332;
+      --steel-mid: #243044;
+      --blue: #1e5fa8;
+      --blue-light: #2a7ad6;
+      --accent: #f59e0b;
+      --white: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--white);
+      color: #1a2332;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(26, 35, 50, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(30, 95, 168, 0.3);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--blue);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 13px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+    }
+
+    .logo-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: white;
+      line-height: 1.1;
+    }
+
+    .logo-sub {
+      font-size: 0.62rem;
+      color: rgba(255,255,255,0.45);
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--blue) !important;
+      color: white !important;
+      padding: 0.4rem 1.2rem;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--blue-light) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span { display: block; width: 24px; height: 2px; background: white; transition: all 0.3s; }
+
+    .mobile-menu { display: none; background: var(--steel); border-top: 1px solid rgba(30,95,168,0.3); }
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu a {
+      display: block;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--steel);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(30,95,168,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,95,168,0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -100px; top: 0; bottom: 0;
+      width: 55%;
+      background: linear-gradient(135deg, rgba(30,95,168,0.12) 0%, rgba(30,95,168,0.03) 60%, transparent 100%);
+      clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 1.5rem 4rem;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30,95,168,0.2);
+      border: 1px solid rgba(30,95,168,0.4);
+      color: #60a5fa;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    .hero-badge i { color: var(--accent); }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      color: white;
+      line-height: 0.95;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      animation: fadeInUp 0.6s 0.1s ease both;
+      max-width: 800px;
+    }
+
+    .hero h1 span { color: var(--blue-light); }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,0.55);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-top: 1.5rem;
+      font-weight: 300;
+      animation: fadeInUp 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+      padding: 0.9rem 2rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(30,95,168,0.4);
+    }
+
+    .btn-outline {
+      color: rgba(255,255,255,0.65);
+      padding: 0.9rem 1.5rem;
+      font-size: 0.83rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover { border-color: rgba(255,255,255,0.5); color: white; }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      animation: fadeInUp 0.6s 0.4s ease both;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: left; }
+
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+    }
+
+    .stat-num span { color: var(--accent); }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* SECTIONS */
+    .section { padding: 6rem 1.5rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px; height: 2px;
+      background: var(--blue);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--steel);
+      line-height: 1;
+      letter-spacing: -0.5px;
+    }
+
+    /* O NAS */
+    .about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+
+    .about-plate {
+      background: var(--steel);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-plate::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--accent));
+    }
+
+    .about-plate-label {
+      font-size: 0.63rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 1rem;
+    }
+
+    .about-plate-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+
+    .rating-display { display: flex; align-items: baseline; gap: 0.75rem; margin-top: 0.5rem; }
+
+    .rating-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 4rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+    }
+
+    .stars { color: var(--accent); font-size: 1.2rem; letter-spacing: 2px; }
+
+    .rating-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .about-accent-box {
+      background: var(--blue);
+      padding: 1.5rem;
+      margin-top: 1px;
+    }
+
+    .about-accent-box p { font-size: 0.85rem; color: rgba(255,255,255,0.88); line-height: 1.7; }
+
+    .about-text p { font-size: 1rem; color: #4a5568; line-height: 1.8; margin-bottom: 1.2rem; }
+
+    .about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+
+    .pillar {
+      background: #f1f5f9;
+      border-left: 3px solid var(--blue);
+      padding: 1rem 1.2rem;
+    }
+
+    .pillar i { color: var(--blue); margin-bottom: 0.5rem; font-size: 1.1rem; display: block; }
+
+    .pillar h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+
+    .pillar p { font-size: 0.78rem; color: #64748b; margin-top: 0.2rem; line-height: 1.5; }
+
+    /* STORITVE */
+    .services { background: var(--steel); position: relative; overflow: hidden; }
+
+    .services::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(30,95,168,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,95,168,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .services .section-label { color: #60a5fa; }
+    .services .section-label::before { background: #60a5fa; }
+    .services .section-title { color: white; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 4rem;
+      background: rgba(255,255,255,0.05);
+      position: relative;
+    }
+
+    .service-card {
+      background: var(--steel-mid);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+
+    .service-card:hover { background: rgba(36,48,68,0.98); }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon-wrap {
+      width: 52px; height: 52px;
+      background: rgba(30,95,168,0.15);
+      border: 1px solid rgba(30,95,168,0.3);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      color: var(--blue-light);
+      transition: all 0.3s;
+    }
+
+    .service-card:hover .service-icon-wrap {
+      background: rgba(30,95,168,0.3);
+      border-color: var(--blue);
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: white;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p { font-size: 0.875rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+    .service-card ul { list-style: none; margin-top: 1.2rem; }
+
+    .service-card ul li {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.38);
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-card ul li::before {
+      content: '';
+      width: 4px; height: 4px;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+
+    /* ZAKAJ MI */
+    .why { background: #f0f4f8; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .why-card {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-bottom: 3px solid var(--blue);
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+
+    .why-card i { font-size: 2rem; color: var(--blue); margin-bottom: 1rem; }
+
+    .why-card h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 0.5rem;
+    }
+
+    .why-card p { font-size: 0.82rem; color: #64748b; line-height: 1.6; }
+
+    /* KONTAKT */
+    .contact { background: var(--steel); position: relative; overflow: hidden; }
+
+    .contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(30,95,168,0.1) 0%, transparent 60%);
+    }
+
+    .contact .section-label { color: #60a5fa; }
+    .contact .section-label::before { background: #60a5fa; }
+    .contact .section-title { color: white; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-block { margin-bottom: 2rem; }
+
+    .contact-block h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      background: rgba(30,95,168,0.2);
+      border: 1px solid rgba(30,95,168,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: #60a5fa;
+      font-size: 0.95rem;
+    }
+
+    .contact-item-text { padding-top: 4px; }
+    .contact-item-label { font-size: 0.68rem; color: rgba(255,255,255,0.3); letter-spacing: 1px; text-transform: uppercase; }
+    .contact-item-value { font-size: 1rem; color: white; font-weight: 500; margin-top: 2px; }
+    .contact-item-value a { color: white; text-decoration: none; transition: color 0.2s; }
+    .contact-item-value a:hover { color: var(--accent); }
+
+    .contact-hours-grid {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 1.5rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.875rem;
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: rgba(255,255,255,0.5); }
+
+    .hours-time {
+      color: white;
+      font-weight: 500;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+    }
+
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34,197,94,0.15);
+      border: 1px solid rgba(34,197,94,0.3);
+      color: #4ade80;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .open-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: pulse-dot 2s infinite;
+    }
+
+    .cta-box {
+      background: var(--blue);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -20px; right: -20px;
+      width: 100px; height: 100px;
+      background: rgba(255,255,255,0.05);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    .cta-box h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-box p { font-size: 0.875rem; color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; line-height: 1.6; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--steel);
+      padding: 0.8rem 1.8rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 8px 100%);
+    }
+
+    .btn-accent:hover {
+      background: #fbbf24;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(245,158,11,0.35);
+    }
+
+    .maps-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 1.5rem;
+      text-decoration: none;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.85rem;
+      transition: all 0.25s;
+      margin-top: 1px;
+    }
+
+    .maps-link:hover { background: rgba(255,255,255,0.07); color: white; }
+
+    .maps-link-title { font-weight: 600; color: white; font-size: 0.9rem; }
+
+    /* FOOTER */
+    footer {
+      background: #0f1620;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.28); margin-top: 0.3rem; }
+
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+    .footer-links a {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.38);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: rgba(255,255,255,0.75); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats { gap: 2rem; }
+      .why-grid { grid-template-columns: 1fr; }
+      .about-pillars { grid-template-columns: 1fr; }
+      .hero h1 { letter-spacing: -0.5px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="logo-icon">MT</div>
+      <div>
+        <div class="logo-text">Mat Technologies Group</div>
+        <div class="logo-sub">Deniz Počinka s.p.</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#onas">O nas</a></li>
+      <li><a href="#storitve">Storitve</a></li>
+      <li><a href="#zakaj">Zakaj mi</a></li>
+      <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Meni">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#onas" onclick="closeMobile()">O nas</a>
+    <a href="#storitve" onclick="closeMobile()">Storitve</a>
+    <a href="#zakaj" onclick="closeMobile()">Zakaj mi</a>
+    <a href="#kontakt" onclick="closeMobile()">Kontakt</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="vrh">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-star"></i>
+      <span>Ocena 5.0 na Google Maps — Ljubljana</span>
+    </div>
+    <h1>Strokovna<br><span>Montaža</span><br>Industrijskih<br>Strojev</h1>
+    <p class="hero-sub">
+      Vaš zanesljiv partner za zahtevne industrijske postavitve. Natančnost, izkušnje in predanost kakovosti pri vsakem projektu.
+    </p>
+    <div class="hero-actions">
+      <a href="#kontakt" class="btn-primary">
+        <i class="fas fa-file-invoice"></i>
+        Pridobite ponudbo
+      </a>
+      <a href="#storitve" class="btn-outline">
+        <i class="fas fa-cogs"></i>
+        Naše storitve
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5.0<span>★</span></div>
+        <div class="stat-label">Google Ocena</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Zadovoljnih strank</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">LJ<span>.</span></div>
+        <div class="stat-label">Ljubljana, SI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O NAS -->
+<section class="section about" id="onas">
+  <div class="section-inner">
+    <div class="section-label">O podjetju</div>
+    <h2 class="section-title">Specializirani partner<br>za industrijsko montažo</h2>
+    <div class="about-grid">
+      <div>
+        <div class="about-plate">
+          <div class="about-plate-label">Ocena podjetja</div>
+          <div class="about-plate-value">Mat Technologies Group</div>
+          <div class="rating-display">
+            <div class="rating-num">5.0</div>
+            <div>
+              <div class="stars">★★★★★</div>
+              <div class="rating-label">Google Maps ocena</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-accent-box">
+          <p>Registrirano podjetje Deniz Počinka s.p. s sedežem v Ljubljani. Naša ocena 5.0 na Google Maps odraža neomajno zavezanost kakovosti in zadovoljstvu vsake stranke.</p>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>Mat Technologies Group je specializirano podjetje za montažo industrijske opreme in strojev. Z izkušenim timom tehnikov zagotavljamo visoko natančnost pri montaži — od posameznih strojev do celovitih produkcijskih linij.</p>
+        <p>Vsak projekt obravnavamo individualno, s poudarkom na tehničnih zahtevah stranke in varnih delovnih postopkih. Naš cilj je hiter in zanesljiv servis, ki vam omogoča nemoteno nadaljevanje produkcije.</p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Varnost</h4>
+            <p>Strogi varnostni protokoli pri vsaki montaži</p>
+          </div>
+          <div class="pillar">
+            <i class="fas fa-crosshairs"></i>
+            <h4>Natančnost</h4>
+            <p>Tehnična preciznost do zadnjega detajla</p>
+          </div>
+          <div class="pillar">
+            <i class="fas fa-handshake"></i>
+            <h4>Zanesljivost</h4>
+            <p>Izpolnjujemo dogovorjene roke in standarde</p>
+          </div>
+          <div class="pillar">
+            <i class="fas fa-tools"></i>
+            <h4>Izkušnje</h4>
+            <p>Strokovno usposobljen tehnični tim</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORITVE -->
+<section class="section services" id="storitve">
+  <div class="section-inner">
+    <div class="section-label">Kaj počnemo</div>
+    <h2 class="section-title">Naše storitve</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon-wrap"><i class="fas fa-industry"></i></div>
+        <h3>Montaža strojev</h3>
+        <p>Profesionalna montaža industrijskih strojev in naprav na lokaciji stranke, skladno z dokumentacijo proizvajalca.</p>
+        <ul>
+          <li>Strojne in mehanske instalacije</li>
+          <li>Pozicioniranje in nivelacija</li>
+          <li>Preizkušanje in prevzem</li>
+          <li>Zagotavljanje dokumentacije</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap"><i class="fas fa-project-diagram"></i></div>
+        <h3>Tehnično svetovanje</h3>
+        <p>Strokovna podpora pri načrtovanju postavitve strojev, optimizaciji toka in zagotavljanju varnih delovnih razmer.</p>
+        <ul>
+          <li>Analiza delovnega prostora</li>
+          <li>Optimizacija razporeditve</li>
+          <li>Varnostna ocena</li>
+          <li>Konsultacije pred montažo</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap"><i class="fas fa-wrench"></i></div>
+        <h3>Vzdrževanje & servis</h3>
+        <p>Redni servisni pregledi in vzdrževanje opreme za zagotavljanje neprekinjene in učinkovite produkcije.</p>
+        <ul>
+          <li>Preventivno vzdrževanje</li>
+          <li>Diagnostika in reševanje napak</li>
+          <li>Zamenjava obrabljenjih delov</li>
+          <li>Hitri posredovalni odziv</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZAKAJ MI -->
+<section class="section why" id="zakaj">
+  <div class="section-inner">
+    <div class="section-label">Naše prednosti</div>
+    <h2 class="section-title">Zakaj izbrati nas?</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <i class="fas fa-star"></i>
+        <h4>Ocena 5.0</h4>
+        <p>Potrjena odličnost s strani naših strank na Google Maps</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-map-marker-alt"></i>
+        <h4>Ljubljana</h4>
+        <p>Hiter odziv in prisotnost v celotni Sloveniji</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-cog"></i>
+        <h4>Specialisti</h4>
+        <p>Ekipa izkušenih tehnikov z znanjem iz industrije</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-clock"></i>
+        <h4>Pravočasnost</h4>
+        <p>Spoštujemo roke in prioritete vaše produkcije</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="section contact" id="kontakt">
+  <div class="section-inner">
+    <div class="section-label">Stopite v stik</div>
+    <h2 class="section-title">Kontaktirajte nas</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="open-badge">
+          <div class="open-dot"></div>
+          <span>Odprto Pon–Pet od 08:00</span>
+        </div>
+
+        <div class="contact-block">
+          <h4>Lokacija</h4>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Naslov</div>
+              <div class="contact-item-value">Adamičeva ulica 9<br>1000 Ljubljana, Slovenija</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <h4>Kontaktni podatki</h4>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Telefon</div>
+              <div class="contact-item-value"><a href="tel:+386XXXXXXXX">+386 XX XXX XXX</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">E-pošta</div>
+              <div class="contact-item-value"><a href="mailto:info@mattechgroup.si">info@mattechgroup.si</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <h4>Delovni čas</h4>
+          <div class="contact-hours-grid">
+            <div class="hours-row">
+              <span class="hours-day">Ponedeljek – Petek</span>
+              <span class="hours-time">08:00 – naprej</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Sobota – Nedelja</span>
+              <span class="hours-time" style="color:rgba(255,255,255,0.28);">Zaprto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="cta-box">
+          <h3>Pridobite brezplačno ponudbo</h3>
+          <p>Pokličite nas ali nam pišite. Skupaj bomo našli najboljšo rešitev za vaš projekt — hitro, natančno in zanesljivo.</p>
+          <a href="tel:+386XXXXXXXX" class="btn-accent">
+            <i class="fas fa-phone-alt"></i>
+            Pokličite zdaj
+          </a>
+        </div>
+
+        <a
+          href="https://maps.google.com/?q=Adamičeva+ulica+9,+1000+Ljubljana"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="maps-link"
+        >
+          <i class="fab fa-google" style="font-size:1.5rem; color: #4285F4; flex-shrink:0;"></i>
+          <div>
+            <div class="maps-link-title">Oglejte si na Google Zemljevidih</div>
+            <div>Adamičeva ulica 9, 1000 Ljubljana →</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="nav-logo">
+        <div class="logo-icon">MT</div>
+        <div>
+          <div class="logo-text">Mat Technologies Group</div>
+          <div class="logo-sub">Deniz Počinka s.p.</div>
+        </div>
+      </div>
+      <p class="footer-copy">© 2025 Mat Technologies Group · Vse pravice pridržane</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://maps.google.com/?q=Adamičeva+ulica+9,+1000+Ljubljana" target="_blank" rel="noopener">
+        <i class="fas fa-map-marker-alt"></i> Ljubljana
+      </a>
+      <a href="#vrh">
+        <i class="fas fa-arrow-up"></i> Na vrh
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const el = document.querySelector(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Hamburger menu
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', () => menu.classList.toggle('open'));
+
+  function closeMobile() {
+    menu.classList.remove('open');
+  }
+
+  // Scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .why-card, .pillar').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
